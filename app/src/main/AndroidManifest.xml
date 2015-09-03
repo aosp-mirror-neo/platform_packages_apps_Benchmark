@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.benchmark" >
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme" >
+        <activity
+            android:name=".BenchmarkFrame"
+            android:label="@string/app_name" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MemoryActivity"
+            android:label="@string/title_activity_memory"
+            android:parentActivityName=".BenchmarkFrame" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.android.benchmark.BenchmarkFrame" />
+        </activity>
+        <activity
+            android:name=".CpuSynthetic"
+            android:label="@string/title_activity_cpu_synthetic"
+            android:parentActivityName=".BenchmarkFrame"
+            android:process=":test_memory" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.android.benchmark.BenchmarkFrame" />
+        </activity>
+        <activity
+            android:name=".UI2D"
+            android:label="@string/title_activity_ui2_d"
+            android:parentActivityName=".BenchmarkFrame" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.android.benchmark.BenchmarkFrame" />
+        </activity>
+        <activity
+            android:name=".UI2DTestTiles"
+            android:label="@string/title_activity_ui2_dtest_tiles" >
+        </activity>
+        <activity
+            android:name=".MemoryAvailable"
+            android:label="@string/title_activity_memory_available"
+            android:largeHeap="true"
+            android:parentActivityName=".BenchmarkFrame"
+            android:process=":test_memory" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.android.benchmark.BenchmarkFrame" />
+        </activity>
+        <activity
+            android:name=".MemoryAvailableLoad1"
+            android:label="@string/title_activity_memory_available_load1"
+            android:largeHeap="true"
+            android:parentActivityName=".MemoryAvailable"
+            android:process=":test_memory_load1" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.android.benchmark.MemoryAvailable" />
+        </activity>
+        <activity
+            android:name=".MemoryAvailableLoad2"
+            android:label="@string/title_activity_memory_available_load2"
+            android:parentActivityName=".MemoryAvailable"
+            android:process=":test_memory_load2" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.android.benchmark.MemoryAvailable" />
+        </activity>
+    </application>
+
+</manifest>
